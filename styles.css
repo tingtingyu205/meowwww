@@ -1,0 +1,511 @@
+:root {
+  color-scheme: dark;
+  --bg: #120e0b;
+  --panel: #1c1813;
+  --panel-2: #262017;
+  --ink: #f1e5d2;
+  --muted: #b9a995;
+  --soft: #877b6b;
+  --line: rgba(214, 192, 160, 0.18);
+  --gold: #c59a58;
+  --shadow: 0 28px 90px rgba(0, 0, 0, 0.44);
+  font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(197, 154, 88, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #0b0907 0%, var(--bg) 34%, #1a130e 100%);
+  background-size: 72px 72px, auto;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  background: rgba(12, 9, 7, 0.76);
+  backdrop-filter: blur(18px);
+}
+
+.brand,
+.nav-links,
+.hero-meta,
+.eyebrow,
+.section-kicker,
+.role,
+.scene-label,
+figcaption,
+.note-grid span,
+.site-footer {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid var(--ink);
+  background: linear-gradient(90deg, #0b0907 0 46%, #f1e5d2 46% 54%, #0b0907 54%);
+  box-shadow: inset 0 -0.35rem 0 #f1e5d2;
+}
+
+.nav-links {
+  display: flex;
+  gap: clamp(0.85rem, 2.8vw, 2rem);
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--ink);
+}
+
+.hero {
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  padding: 7.5rem clamp(1rem, 5vw, 4rem) 5rem;
+}
+
+.cover-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-cover,
+.hero-cover img,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-cover {
+  z-index: -3;
+}
+
+.hero-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.02) contrast(1.04);
+}
+
+.hero-shade {
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(12, 9, 7, 0.9) 0%, rgba(12, 9, 7, 0.58) 38%, rgba(12, 9, 7, 0.08) 76%),
+    linear-gradient(0deg, rgba(12, 9, 7, 0.88) 0%, rgba(12, 9, 7, 0.2) 42%, rgba(12, 9, 7, 0.28) 100%);
+}
+
+.hero-copy {
+  max-width: 36rem;
+  padding-bottom: clamp(0rem, 4vw, 3rem);
+}
+
+.eyebrow,
+.section-kicker,
+.role,
+.scene-label {
+  margin: 0 0 0.8rem;
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(4rem, 8vw, 8.8rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.subtitle {
+  margin-bottom: 1.4rem;
+  color: #d6c0a0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+}
+
+.logline {
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+}
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+
+.hero-meta span {
+  border: 1px solid var(--line);
+  padding: 0.42rem 0.5rem;
+  background: rgba(214, 192, 160, 0.06);
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.profile-board,
+.asset-triptych figure,
+.finale-board {
+  position: relative;
+  margin-bottom: 0;
+  border: 1px solid rgba(214, 192, 160, 0.22);
+  background: #090806;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.profile-board img,
+.asset-triptych img,
+.finale-board img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+figcaption {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0.8rem;
+  padding: 0.34rem 0.55rem;
+  background: rgba(12, 9, 7, 0.72);
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.section {
+  width: min(1220px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 7rem) 0;
+}
+
+.concept-grid,
+.section-heading,
+.visual-language,
+.finale {
+  display: grid;
+  grid-template-columns: 0.65fr minmax(0, 1.4fr) minmax(17rem, 0.75fr);
+  gap: clamp(1.2rem, 4vw, 3.4rem);
+  align-items: start;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4.5vw, 4.25rem);
+  line-height: 1.16;
+  letter-spacing: 0;
+}
+
+h3 {
+  margin-bottom: 0.7rem;
+  font-size: clamp(1.45rem, 2.4vw, 2.25rem);
+  line-height: 1.22;
+}
+
+.concept-grid p,
+.profile-copy p:not(.role),
+.note-grid p,
+.visual-language p {
+  color: var(--muted);
+}
+
+.brief-card {
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  background: rgba(214, 192, 160, 0.055);
+}
+
+.brief-card span {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: var(--gold);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.brief-card p {
+  margin-bottom: 0;
+}
+
+.asset-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 2rem;
+}
+
+.asset-triptych figure {
+  aspect-ratio: 3 / 2;
+}
+
+.asset-triptych img {
+  transition: transform 500ms ease, filter 500ms ease;
+}
+
+.asset-triptych figure:hover img {
+  filter: saturate(1.08) brightness(1.04);
+  transform: scale(1.025);
+}
+
+.characters {
+  display: grid;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  grid-template-columns: 0.65fr minmax(0, 1.6fr);
+  margin-bottom: 1rem;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.46fr) minmax(18rem, 0.54fr);
+  gap: clamp(1.1rem, 3vw, 2rem);
+  align-items: stretch;
+  padding: clamp(0.8rem, 2vw, 1.1rem);
+  border: 1px solid var(--line);
+  background: rgba(18, 14, 11, 0.72);
+}
+
+.profile.arnie {
+  grid-template-columns: minmax(18rem, 0.54fr) minmax(0, 1.46fr);
+}
+
+.profile.arnie .profile-board {
+  order: 2;
+}
+
+.profile-board {
+  aspect-ratio: 3 / 2;
+  box-shadow: none;
+}
+
+.profile-copy {
+  align-self: center;
+  padding: clamp(0.6rem, 2vw, 1.3rem);
+}
+
+dl {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.5rem 0 0;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+
+dt {
+  color: var(--soft);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+}
+
+dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.apparitions {
+  border-top: 1px solid var(--line);
+}
+
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.note-grid article {
+  min-height: 17rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  background:
+    linear-gradient(180deg, rgba(79, 59, 42, 0.4), rgba(18, 14, 11, 0.96)),
+    var(--panel);
+}
+
+.note-grid span {
+  display: block;
+  margin-bottom: 2.8rem;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.visual-language {
+  grid-template-columns: minmax(0, 1.3fr) minmax(17rem, 0.7fr);
+  align-items: end;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  min-height: 12rem;
+  border: 1px solid var(--line);
+}
+
+.palette span {
+  background: var(--swatch);
+}
+
+.finale {
+  grid-template-columns: minmax(19rem, 0.7fr) minmax(0, 1.3fr);
+  align-items: stretch;
+}
+
+.script-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+  background: #d6c0a0;
+  color: #120e0b;
+  box-shadow: var(--shadow);
+}
+
+.script-card .section-kicker,
+.script-card .scene-label {
+  color: #6f4b24;
+}
+
+blockquote {
+  margin: 1.2rem 0 0;
+  padding: 0;
+  font-size: clamp(1.12rem, 2vw, 1.55rem);
+  line-height: 1.75;
+}
+
+.finale-board {
+  aspect-ratio: 3 / 2;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.82rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 980px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero,
+  .concept-grid,
+  .section-heading,
+  .visual-language,
+  .finale,
+  .profile,
+  .profile.arnie {
+    grid-template-columns: 1fr;
+  }
+
+  .profile.arnie .profile-board {
+    order: 0;
+  }
+
+  .hero {
+    min-height: auto;
+    min-height: 92svh;
+    padding-top: 6.8rem;
+  }
+
+  .asset-triptych,
+  .note-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    padding-inline: 0.9rem;
+  }
+
+  h1 {
+    font-size: clamp(3.35rem, 18vw, 5rem);
+  }
+
+  .hero-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section {
+    width: min(100% - 1.2rem, 1220px);
+  }
+
+  dl div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .site-footer {
+    display: block;
+  }
+}
